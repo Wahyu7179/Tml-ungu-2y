@@ -1,0 +1,129 @@
+name: APK Ungu Final
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: FireworkSky/tML-Pocket-Launcher
+          ref: v0.2.1
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang tema ungu
+        run: |
+          echo 'ZGVmIHN1YihwYXRoLCBvbGQsIG5ldyk6CiAgICBzID0gb3BlbihwYXRoLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIGFzc2VydCBvbGQgaW4gcywgZid7cGF0aH06IHtvbGQhcn0nCiAgICBvcGVuKHBhdGgsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocy5yZXBsYWNlKG9sZCwgbmV3LCAxKSkKQT0nYW5kcm9pZC9hcHAvc3JjL21haW4vamF2YS9hcHAvY29tL3RtbHBvY2tldC9mZWF0dXJlL2xhdW5jaGVyL3VpLycKUj0nYW5kcm9pZC9uYXRpdmUvcGVyZi1ycy9jcmF0ZXMvbGF1bmNoZXItdWkvc3JjLycKTkVXPScweDE2MGMyOCwweDI2MWE0NSwweDQ1Mjg3YSwweGY0ZWVmZiwweGMzYjJlNiwweDZlNDliMCwweGM3OGJmZicKZm9yIG9sZCBpbiAoJzB4MTMxYjM3LDB4MjEyYjRmLDB4MzQ0NzdlLDB4ZjFmNWZmLDB4YmVjOWVlLDB4NDY1ODg5LDB4YTljNmZmJywKICAgICAgICAgICAgJzB4MDgwYjEzLDB4MTgxYzI4LDB4MjIzODUxLDB4ZThlY2Y1LDB4OThhMmI4LDB4MzMzNzQzLDB4Mzg5OGZmJywKICAgICAgICAgICAgJzB4MTUxYzE5LDB4MWQyNzIxLDB4MmMzYzJhLDB4ZWVmM2U4LDB4YTFiMDlmLDB4MzY0MzM3LDB4YjlkNDk3Jyk6CiAgICBzdWIoQSsnTGF1bmNoZXJUaGVtZS5rdCcsIG9sZCwgTkVXKQogICAgc3ViKFIrJ3N0YXRlLnJzJywgb2xkLnJlcGxhY2UoJywnLCAnLCAnKSwgTkVXLnJlcGxhY2UoJywnLCAnLCAnKSkKc3ViKEErJ1J1c3RVaUJyaWRnZS5rdCcsICd2YWwgdG9vbHMgPSBxdWlja0lkcy50YWtlKDQpJywKICAgICd2YWwgdG9vbHMgPSAocXVpY2tJZHMgKyBsaXN0T2YoIm1vZHMiLCAiYnJvd3NlIiwgImNvbnRyb2xzIiwgInN0b3JhZ2UiLCAicGFja3MiLCAidGFza3MiKSkuZGlzdGluY3QoKS50YWtlKDYpJykKSD1SKyd1aV9ob21lLnJzJwpzdWIoSCwgJ2xldCBjYXJkX2ggPSAoKHJlY3QuYm90dG9tKCkgLSBncmlkX3RvcCAtIGdhcCkgKiAwLjUpLm1heCg3NC4wICogZHApOycsCiAnbGV0IGNvdW50ID0gc3RhdGUucXVpY2tfdG9vbHMubGVuKCkubWluKDYpO1xuICAgICAgICBsZXQgcm93cyA9ICgoY291bnQgKyAxKSAvIDIpLm1heCgxKSBhcyBmMzI7XG4gICAgICAgIGxldCBjYXJkX2ggPSAoKHJlY3QuYm90dG9tKCkgLSBncmlkX3RvcCAtIGdhcCAqIChyb3dzIC0gMS4wKSkgLyByb3dzKS5tYXgoNTIuMCAqIGRwKTsnKQpzdWIoSCwgJ2ZvciBpIGluIDAuLnN0YXRlLnF1aWNrX3Rvb2xzLmxlbigpLm1pbig0KSB7JywgJ2ZvciBpIGluIDAuLmNvdW50IHsnKQpzdWIoSCwgJyAgICAgICAgICAgIGlmIGNvbXBhY3Qge1xuICAgICAgICAgICAgICAgIGxldCBpcicsICcgICAgICAgICAgICBpZiBjb21wYWN0IHx8IHJvd3MgPiAyLjAge1xuICAgICAgICAgICAgICAgIGxldCBpcicpCmltcG9ydCBiYXNlNjQKb3BlbihBKydVbmd1SG9tZS5rdCcsJ3diJykud3JpdGUoYmFzZTY0LmI2NGRlY29kZSgnY0dGamEyRm5aU0JoY0hBdVkyOXRMblJ0YkhCdlkydGxkQzVtWldGMGRYSmxMbXhoZFc1amFHVnlMblZwQ2dwcGJYQnZjblFnWVc1a2NtOXBaQzUzWldKcmFYUXVTbUYyWVhOamNtbHdkRWx1ZEdWeVptRmpaUXBwYlhCdmNuUWdZVzVrY205cFpDNTNaV0pyYVhRdVYyVmlWbWxsZHdwcGJYQnZjblFnWVc1a2NtOXBaSGd1WTI5dGNHOXpaUzVtYjNWdVpHRjBhVzl1TG14aGVXOTFkQzVtYVd4c1RXRjRVMmw2WlFwcGJYQnZjblFnWVc1a2NtOXBaSGd1WTI5dGNHOXpaUzV5ZFc1MGFXMWxMaW9LYVcxd2IzSjBJR0Z1WkhKdmFXUjRMbU52YlhCdmMyVXVkV2t1VFc5a2FXWnBaWElLYVcxd2IzSjBJR0Z1WkhKdmFXUjRMbU52YlhCdmMyVXVkV2t1ZG1sbGQybHVkR1Z5YjNBdVFXNWtjbTlwWkZacFpYY0tDbWx1ZEdWeWJtRnNJRzlpYW1WamRDQlZibWQxU0c5dFpTQjdDaUFnSUNCMllYSWdZMnhoYzNOcFl5QmllU0J0ZFhSaFlteGxVM1JoZEdWUFppaG1ZV3h6WlNrS0NpQWdJQ0JtZFc0Z2RtbHphV0pzWlNoMWFUb2dUR0YxYm1Ob1pYSlZhU2s2SUVKdmIyeGxZVzRnUFFvZ0lDQWdJQ0FnSUNGamJHRnpjMmxqSUNZbUlIVnBMbkJoWjJVZ1BUMGdJbWh2YldVaUlDWW1DaUFnSUNBZ0lDQWdJQ0FnSUhWcExuTjBZWFJsTG05d2RFSnZiMnhsWVc0b0luSmxZV1I1SWlrZ0ppWWdkV2t1YzNSaGRHVXViM0IwUW05dmJHVmhiaWdpYzNSdmNtRm5aVWR5WVc1MFpXUWlLU0FtSmdvZ0lDQWdJQ0FnSUNBZ0lDQjFhUzV5ZFhOMFRHOWpZV3hOYjJSaGJDQTlQU0J1ZFd4c0lDWW1JQ0YxYVM1eWRYTjBUM1psY214aGVVTjFjM1J2YldsNlpTQW1KZ29nSUNBZ0lDQWdJQ0FnSUNBaGRXa3ViR0YxYm1Ob2FXNW5JQ1ltSUhWcExteGhkVzVqYUVWeWNtOXlMbWx6Ulcxd2RIa29LU0FtSmdvZ0lDQWdJQ0FnSUNBZ0lDQjFhUzV3WlhKbVJtbDRaWE5EYjI1bWJHbGpkQ0E5UFNCdWRXeHNJQ1ltSUhWcExteHZkMUpoYlZkaGNtNXBibWNnUFQwZ2JuVnNiQ0FtSmdvZ0lDQWdJQ0FnSUNBZ0lDQWhkV2t1YzJodmQxSjFiblJwYldWVFpYUjFjRVJwWVd4dlp5QW1KaUFoZFdrdWNuVnVkR2x0WlVSdmQyNXNiMkZrVTJOeVpXVnVWbWx6YVdKc1pRcDlDZ3B3Y21sMllYUmxJR05zWVhOeklFSnlhV1JuWlNod2NtbDJZWFJsSUhaaGJDQjJhV1YzT2lCWFpXSldhV1YzTENCd2NtbDJZWFJsSUhaaGJDQjFhVG9nVEdGMWJtTm9aWEpWYVNrZ2V3b2dJQ0FnUUVwaGRtRnpZM0pwY0hSSmJuUmxjbVpoWTJVZ1puVnVJR2R2S0dsa09pQlRkSEpwYm1jcElIc2dkbWxsZHk1d2IzTjBJSHNnZFdrdWJtRjJhV2RoZEdVb2NYVnBZMnRTYjNWMFpYTmJhV1JkSUQ4NklHbGtLU0I5SUgwS0lDQWdJRUJLWVhaaGMyTnlhWEIwU1c1MFpYSm1ZV05sSUdaMWJpQnNZWFZ1WTJnb0tTQjdJSFpwWlhjdWNHOXpkQ0I3SUhWcExtRmpkR2x2YmlnaWJHRjFibU5vSWlrZ2ZTQjlDaUFnSUNCQVNtRjJZWE5qY21sd2RFbHVkR1Z5Wm1GalpTQm1kVzRnWTJ4aGMzTnBZeWdwSUhzZ2RtbGxkeTV3YjNOMElIc2dWVzVuZFVodmJXVXVZMnhoYzNOcFl5QTlJSFJ5ZFdVZ2ZTQjlDbjBLQ2tCRGIyMXdiM05oWW14bENtbHVkR1Z5Ym1Gc0lHWjFiaUJWYm1kMVNHOXRaVk5qY21WbGJpaDFhVG9nVEdGMWJtTm9aWEpWYVNrZ2V3b2dJQ0FnUVc1a2NtOXBaRlpwWlhjb0NpQWdJQ0FnSUNBZ2JXOWthV1pwWlhJZ1BTQk5iMlJwWm1sbGNpNW1hV3hzVFdGNFUybDZaU2dwTEFvZ0lDQWdJQ0FnSUdaaFkzUnZjbmtnUFNCN0lHTnZiblJsZUhRZ0xUNEtJQ0FnSUNBZ0lDQWdJQ0FnVjJWaVZtbGxkeWhqYjI1MFpYaDBLUzVoY0hCc2VTQjdDaUFnSUNBZ0lDQWdJQ0FnSUNBZ0lDQnpaWFIwYVc1bmN5NXFZWFpoVTJOeWFYQjBSVzVoWW14bFpDQTlJSFJ5ZFdVS0lDQWdJQ0FnSUNBZ0lDQWdJQ0FnSUhObGRIUnBibWR6TG1SdmJWTjBiM0poWjJWRmJtRmliR1ZrSUQwZ2RISjFaUW9nSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdZV1JrU21GMllYTmpjbWx3ZEVsdWRHVnlabUZqWlNoQ2NtbGtaMlVvZEdocGN5d2dkV2twTENBaVFYQndJaWtLSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJR3h2WVdSVmNtd29JbVpwYkdVNkx5OHZZVzVrY205cFpGOWhjM05sZEM5MWJtZDFMMmx1WkdWNExtaDBiV3dpS1FvZ0lDQWdJQ0FnSUNBZ0lDQjlDaUFnSUNBZ0lDQWdmU3dLSUNBZ0lDQWdJQ0J2YmxKbGJHVmhjMlVnUFNCN0lHbDBMbVJsYzNSeWIza29LU0I5TEFvZ0lDQWdLUXA5Q2c9PScpKQpNPUErJ01haW5BY3Rpdml0eS5rdCcKc3ViKE0sICd2YWwgb3ducyA9ICEodWkubGF1bmNoaW5nICYmIHVpLmxhdW5jaEVycm9yLmlzRW1wdHkoKSkgJiYnLCAndmFsIG93bnMgPSAhKG5vdGljZUFjY2VwdGVkICYmIHBlbmRpbmdDcmFzaCA9PSBudWxsICYmIFVuZ3VIb21lLnZpc2libGUodWkpKSAmJlxuICAgICAgICAgICAgICAgICAgICAhKHVpLmxhdW5jaGluZyAmJiB1aS5sYXVuY2hFcnJvci5pc0VtcHR5KCkpICYmJykKc3ViKEErJ0xhdW5jaGVyQXBwLmt0JywgJyAgICAgICAgICAgICAgICAgICAgICAgIGxhdW5jaGluZ1NjcmVlbiAtPiB7XG4nLCAnICAgICAgICAgICAgICAgICAgICAgICAgY3Jhc2ggPT0gbnVsbCAmJiBVbmd1SG9tZS52aXNpYmxlKHVpKSAtPiB7XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgVW5ndUhvbWVTY3JlZW4odWkpXG4gICAgICAgICAgICAgICAgICAgICAgICB9XG4gICAgICAgICAgICAgICAgICAgICAgICBsYXVuY2hpbmdTY3JlZW4gLT4ge1xuJykK' | base64 -d > /tmp/ungu.py
+          python3 /tmp/ungu.py
+      - name: Pasang halaman UI
+        run: |
+          mkdir -p android/app/src/main/assets/ungu
+          cat > android/app/src/main/assets/ungu/index.html <<'HTMLEOF'
+          <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TML Pocket</title>
+          <style>:root{--i:url(ui.jpg)}
+          *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{width:100vw;height:100vh;overflow:hidden;background:#160d2e;font-family:system-ui,sans-serif;color:#fff}
+          #s{position:fixed;left:0;top:0;width:1344px;height:712px;transform-origin:0 0;animation:in .7s ease-out}@keyframes in{from{opacity:0;filter:blur(12px)}}
+          .h{position:absolute;background-image:var(--i);background-size:1344px 756px;cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s,filter .25s}
+          .h:hover,.h.d{transform:translateY(-5px) scale(1.02);box-shadow:0 8px 30px #a855f7cc,inset 0 0 0 2px #d8b4fe;filter:brightness(1.2);z-index:3}.h.d{transform:scale(.95)}
+          .rp{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff9;animation:rp .5s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(14);opacity:0}}
+          .sh:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-100px;background:linear-gradient(90deg,#0000,#fff9,#0000);transform:skew(-20deg);animation:sh 2.6s infinite}@keyframes sh{55%,100%{left:120%}}
+          .pu{position:absolute;border-radius:14px;pointer-events:none;animation:pu 1.8s ease-in-out infinite}@keyframes pu{50%{box-shadow:0 0 26px 4px #a855f7}}
+          svg{position:absolute;left:0;top:0;pointer-events:none;fill:none;stroke:#f0abfc;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px #d946ef)}
+          path{stroke-dasharray:18 300;animation:fl 1.8s linear infinite}@keyframes fl{from{stroke-dashoffset:318}to{stroke-dashoffset:0}}
+          i{position:absolute;width:4px;height:4px;border-radius:4px;background:#e9d5ff;box-shadow:0 0 10px 3px #a855f7;pointer-events:none;animation:up linear infinite}@keyframes up{to{transform:translateY(-780px)}}
+          #m{position:fixed;inset:0;background:#05020caa;backdrop-filter:blur(8px);display:none;place-items:center;z-index:9}#m>div{background:#181230ee;border:1px solid #a855f7;border-radius:20px;box-shadow:0 0 40px #a855f788;padding:20px;min-width:300px;display:flex;flex-direction:column;gap:10px;text-align:center;animation:in .3s}
+          button{padding:9px 16px;border-radius:14px;border:1px solid #a855f7;background:#2a1d52;color:#fff;font-weight:700}
+          .sp{width:48px;height:48px;margin:auto;border:5px solid #fff2;border-top-color:#d946ef;border-radius:50%;animation:t 1s linear infinite}@keyframes t{to{transform:rotate(1turn)}}
+          </style>
+          <div id=s></div><div id=m onclick="if(event.target==this)shut()"><div></div></div>
+          <script>
+          const A=window.App,s=document.getElementById('s'),m=document.getElementById('m');
+          function modal(h){m.firstChild.innerHTML=h;m.style.display='grid'}function shut(){m.style.display='none'}
+          const go=(id,t)=>()=>A?A.go(id):modal('<h2>'+t+'</h2><p>Di APK, ini membuka halaman aslinya.</p><button onclick=shut()>Tutup</button>');
+          function theme(h){localStorage.hue=h;document.body.style.filter=`hue-rotate(${h}deg)`;shut()}
+          const themes=()=>modal('<h2>Custom Themes</h2><button onclick=theme(0)>Cosmic Purple</button><button onclick=theme(-75)>Cyber Cyan</button><button onclick=theme(75)>Crimson Neon</button>');
+          function launch(){modal('<div class=sp></div><h2>Launching tModLoader…</h2>');setTimeout(()=>{shut();A&&A.launch()},1500)}
+          function el(tag,css,cls){const e=document.createElement(tag);e.style.cssText=css;if(cls)e.className=cls;s.appendChild(e);return e}
+          function hit(x,y,w,h,fn,r=14,cls=''){const e=el('div',`left:${x}px;top:${y-22}px;width:${w}px;height:${h}px;border-radius:${r}px;background-position:${-x}px ${-y}px`,'h '+cls);
+          e.onpointerdown=v=>{e.classList.add('d');const p=document.createElement('b');p.className='rp';p.style.cssText=`left:${v.offsetX}px;top:${v.offsetY}px`;e.appendChild(p);setTimeout(()=>p.remove(),500)};
+          e.onpointerup=e.onpointerleave=()=>e.classList.remove('d');e.onclick=()=>setTimeout(fn,200)}
+          el('div','position:absolute;left:0;top:-22px;width:1344px;height:756px;background:var(--i) 0 0/100% 100%');
+          hit(50,32,235,48,()=>A?A.classic():shut());
+          hit(430,40,128,32,shut,16,'sh');hit(566,40,98,32,go('accounts','Profile'),16);hit(672,40,103,32,go('news','Updates'),16);hit(784,40,126,32,go('downloads','Downloads'),16);
+          hit(1217,41,30,30,go('accounts','Profile'),15);hit(1257,41,30,30,go('settings','Settings'),15);
+          hit(87,302,540,77,go('games','Terraria'));hit(87,390,540,65,go('games','tModLoader Core'));hit(87,466,540,65,go('settings','.NET Runtime'));hit(593,560,34,34,go('storage','Terraria Assets'),8);
+          hit(88,632,538,57,launch,16,'sh');
+          hit(843,146,72,28,themes,14);
+          [['mods','Mod Manager',713,235],['browse','Get Mods',1008,235],['controls','Controls',713,351],['storage','Game Storage',1008,351],['theme','',713,466],['control-packs','Control Layout Packs',1008,466]].forEach(q=>hit(q[2],q[3],280,102,q[0]=='theme'?themes:go(q[0],q[1])));
+          el('div','left:713px;top:213px;width:280px;height:102px','pu');
+          s.insertAdjacentHTML('beforeend','<svg width=1344 height=712><path d="M155 341H528"/><path d="M556 401H575L583 389L592 412L599 401H610"/><path d="M350 554H458L478 540H560"/><path d="M121 509V543Q121 554 138 554"/></svg>');
+          for(let n=0;n<34;n++)el('i',`left:${Math.random()*1344}px;top:${712+Math.random()*60}px;animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*15}s;opacity:${.3+Math.random()*.6}`);
+          const side=[0,1].map(r=>{const d=document.body.appendChild(document.createElement('div'));d.style.cssText='position:fixed;top:0;bottom:0;background-image:var(--i);'+(r?'right:0':'left:0');return d});
+          function fit(){const k=Math.min(innerWidth/1344,innerHeight/712),x=(innerWidth-1344*k)/2,y=(innerHeight-712*k)/2;s.style.transform=`translate(${x}px,${y}px) scale(${k})`;
+          side.forEach((d,r)=>{const g=Math.ceil(x)+1,w=g*336;d.style.width=(x>0?g:0)+'px';d.style.backgroundSize=`${w}px ${756*k}px`;d.style.backgroundPosition=`${r?g-w:0}px ${y-22*k}px`})}onresize=fit;fit();if(+localStorage.hue)document.body.style.filter=`hue-rotate(${localStorage.hue}deg)`;
+          </script>
+          HTMLEOF
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/ui.jpg" -o android/app/src/main/assets/ungu/ui.jpg
+      - name: Kunci tanda tangan
+        run: |
+          mkdir -p ~/.android/tml-pocket-release
+          echo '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' | base64 -d > ~/.android/tml-pocket-release/release.p12
+          echo 'storePassword=android123' > ~/.android/tml-pocket-release/signing.properties
+      - name: Target Rust
+        run: rustup target add aarch64-linux-android
+      - name: Set up Android SDK, NDK, and CMake
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "${SDKMANAGER}" --licenses > /dev/null 2>&1 || true
+
+          AVAIL="$("${SDKMANAGER}" --channel=3 --list 2>/dev/null || true)"
+          pick_pkg() {
+            echo "${AVAIL}" | awk '{print $1}' | grep -E "$1" | sort -V | tail -n 1 || true
+          }
+
+          PLATFORM_PKG="$(pick_pkg '^platforms;android-37(\.0)?$')"
+          BUILD_TOOLS_PKG="$(pick_pkg '^build-tools;37\.')"
+          CMAKE_PKG="$(pick_pkg '^cmake;(3\.28\.3|3\.31\.6|3\.22\.1)$')"
+          NDK_PKG="$(pick_pkg '^ndk;30\.0\.14904198$')"
+
+          PKGS=()
+          for pkg in "${PLATFORM_PKG}" "${BUILD_TOOLS_PKG}" "${CMAKE_PKG}" "${NDK_PKG}"; do
+            if [[ -n "${pkg}" ]]; then
+              PKGS+=("${pkg}")
+            fi
+          done
+          echo "Installing SDK packages: ${PKGS[*]}"
+          if [[ ${#PKGS[@]} -eq 0 ]]; then
+            echo "No matching packages found." >&2
+            exit 1
+          fi
+          (yes || true) | "${SDKMANAGER}" --channel=3 "${PKGS[@]}"
+          (yes || true) | "${SDKMANAGER}" --licenses > /dev/null 2>&1 || true
+
+      - name: Unduh referensi tModLoader
+        run: |
+          mkdir -p "$RUNNER_TEMP/tml-ref"
+          curl -fSL https://github.com/tModLoader/tModLoader/releases/download/v2026.10.3.1/tModLoader.zip -o "$RUNNER_TEMP/tml.zip"
+          unzip -q "$RUNNER_TEMP/tml.zip" -d "$RUNNER_TEMP/tml-ref"
+      - name: Build APK
+        env:
+          TML_REFERENCE_ROOT: ${{ runner.temp }}/tml-ref
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew :app:assembleRelease -PantutuCompat --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tml-ungu-final
+          path: android/app/build/outputs/apk/release/*.apk
