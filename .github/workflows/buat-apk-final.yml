@@ -3348,6 +3348,81 @@ jobs:
           ''')
           PYEOF
           python3 /tmp/bgm.py
+      - name: Susunan baru Terraria dan Manage
+        run: |
+          cat > /tmp/lay.py <<'PYEOF'
+          F = 'android/native/perf-rs/crates/launcher-ui/src/ui_library.rs'
+          s = open(F, encoding='utf-8').read()
+
+          # Tab Terraria: daftar baris di kiri, karakter terlihat di kanan.
+          a = s.index('    // Terraria Editions: 3-column grid')
+          b = s.index('#[allow(clippy::too_many_arguments)]\nfn build_tml_overview')
+          new = r'''    let liquid = state.skin == Skin::Liquid;
+              let card_r = if liquid { 22.0 * dp } else { 14.0 * dp };
+              let power = if liquid { 4.0 } else { 2.0 };
+              let glow = Rgba::from_rgb_hex(0x6ec8ff, 1.0);
+              let start_y = body_rect.y - ctrl.scroll_y;
+              let w = if portrait { body_rect.w } else { (body_rect.w * 0.68).max(400.0 * dp).min(body_rect.w) };
+              if (ctrl.ui_time - ctrl.games_seen).rem_euclid(1000.0) > 0.5 {
+                  ctrl.games_start = ctrl.ui_time;
+              }
+              ctrl.games_seen = ctrl.ui_time;
+              let age = (ctrl.ui_time - ctrl.games_start).rem_euclid(1000.0);
+              let row_h = 90.0 * dp;
+              let mut y = start_y;
+              for (i, ed) in games.editions.iter().enumerate() {
+                  let t = if state.motion { ((age - i as f32 * 0.09) / 0.35).clamp(0.0, 1.0) } else { 1.0 };
+                  let cr = Rect::new(body_rect.x - (1.0 - t) * (1.0 - t) * 50.0 * dp, y, w, row_h);
+                  y += row_h + 9.0 * dp;
+                  if !is_visible_y(cr.y, row_h, body_rect, dp) {
+                      continue;
+                  }
+                  let accent = Rgba::from_rgb_hex(ed.accent_rgb, 1.0);
+                  let base = 1000 + i as u32 * 4;
+                  list.glass(glass_spec(state, palette, cr, card_r, power, 1.05, Rgba::TRANSPARENT, 0.0));
+                  list.rect_bordered(cr, card_r, power, Rgba::TRANSPARENT, glow.with_alpha(0.45), 1.0 * dp);
+                  list.rect_rounded(Rect::new(cr.x + 7.0 * dp, cr.y + 14.0 * dp, 4.0 * dp, cr.h - 28.0 * dp), 2.0 * dp, 2.0, accent);
+                  let x = cr.x + 20.0 * dp;
+                  list.icon(Rect::new(x, cr.y + 11.0 * dp, 28.0 * dp, 28.0 * dp), ed.icon_id, Rgba::WHITE);
+
+                  let mg_w = measure_pill_w(atlas, &ed.manage_label, 11.5 * dp, false, dp).min(cr.w * 0.28);
+                  let mg = Rect::new(cr.right() - 10.0 * dp - mg_w, cr.y + 10.0 * dp, mg_w, 30.0 * dp);
+                  let (p, d) = ctrl.push_hit_bounced(base, mg, format!("edition.manage:{}", ed.source_id), ed.manage_enabled);
+                  draw_pill_button(state, palette, d, &ed.manage_label, None, PillStyle::Normal, ed.manage_enabled, p, dp, atlas, list);
+                  let tx = x + 38.0 * dp;
+                  let tw = (mg.x - tx - 8.0 * dp).max(50.0 * dp);
+                  list.text(atlas, &ed.label, tx, cr.y + 9.0 * dp, 15.0 * dp, true, tw, 1, 0, palette.on_surface);
+                  list.text(atlas, &ed.version_pill, tx, cr.y + 29.0 * dp, 10.5 * dp, false, tw, 1, 0, palette.on_surface_variant);
+
+                  let bw = (cr.right() - x - 10.0 * dp - 8.0 * dp) * 0.5;
+                  let r1 = Rect::new(x, cr.y + 48.0 * dp, bw, 32.0 * dp);
+                  let r2 = Rect::new(r1.right() + 8.0 * dp, r1.y, bw, 32.0 * dp);
+                  let (p1, d1) = ctrl.push_hit_bounced(base + 1, r1, format!("edition.primary:{}", ed.source_id), ed.primary_enabled);
+                  draw_pill_button(state, palette, d1, &ed.primary_label, None, PillStyle::Primary, ed.primary_enabled, p1, dp, atlas, list);
+                  if ed.is_android {
+                      // Sisi Android: teks keterangan, tetap bisa ditekan seperti aslinya.
+                      ctrl.push_hit(base + 2, r2, format!("edition.secondary:{}", ed.source_id), ed.secondary_enabled);
+                      list.text(atlas, &ed.secondary_label, r2.x, r2.y + 2.0 * dp, 10.0 * dp, false, r2.w, 2, 0, palette.on_surface_variant);
+                  } else {
+                      let (p2, d2) = ctrl.push_hit_bounced(base + 2, r2, format!("edition.secondary:{}", ed.source_id), ed.secondary_enabled);
+                      draw_pill_button(state, palette, d2, &ed.secondary_label, Some(icon_id::FOLDER), PillStyle::Normal, ed.secondary_enabled, p2, dp, atlas, list);
+                  }
+              }
+              (y - start_y + 12.0 * dp).max(0.0)
+          }
+
+          '''
+          s = s[:a] + new + s[b:]
+
+          # Manage: garis aksen dan bingkai pada kartu mod.
+          old = '        list.glass(glass_spec(state, palette, cr, card_r, power, 0.85, card_tint, p_card));\n'
+          i = s.index(old, s.index('fn build_mods('))
+          s = s[:i+len(old)] + '''        list.rect_bordered(cr, card_r, power, Rgba::TRANSPARENT, Rgba::from_rgb_hex(0x6ec8ff, 0.35 + 0.5 * p_card), 1.0 * dp);
+                  list.rect_rounded(Rect::new(cr.x + 4.0 * dp, cr.y + 12.0 * dp, 3.0 * dp, cr.h - 24.0 * dp), 1.5 * dp, 2.0, Rgba::from_rgb_hex(0x6ec8ff, 1.0));
+          ''' + s[i+len(old):]
+          open(F, 'w', encoding='utf-8').write(s)
+          PYEOF
+          python3 /tmp/lay.py
       - name: Kunci tanda tangan
         run: |
           mkdir -p ~/.android/tml-pocket-release
