@@ -1,0 +1,155 @@
+name: Build APK AnTuTu
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/build-apk.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: FireworkSky/tML-Pocket-Launcher
+          ref: v0.2.2
+          submodules: recursive
+      - name: Pasang UI Moon Knight
+        run: |
+          base64 -d <<'PATCH' | gunzip | git apply --verbose
+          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
+          2A22fjz5f2wuWfoCOgAA
+          PATCH
+      - name: Optimasi bawaan (profil high, resolusi 75%)
+        run: |
+          cd android/app/src/main/java/app/com/tmlpocket
+          grep -rl 'optInt("renderResolutionPercent", 100)' . | xargs sed -i 's/optInt("renderResolutionPercent", 100)/optInt("renderResolutionPercent", 75)/g'
+          sed -i 's/== "performance") "high" else "balanced"/== "performance") "high" else "high"/' feature/settings/LauncherSettings.kt core/runtime/GameRuntime.kt
+          grep -q 'else "high"' core/runtime/GameRuntime.kt
+          grep -q 'renderResolutionPercent", 75' core/runtime/GameRuntime.kt
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rust Android target
+        run: rustup target add aarch64-linux-android
+
+      - name: Android SDK, NDK, CMake
+        run: |
+          SDK="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "$SDK" --licenses > /dev/null
+          LIST="$("$SDK" --channel=3 --list)"
+          pick() { echo "$LIST" | awk '{print $1}' | grep -E "$1" | sort -V | tail -n 1; }
+          (yes || true) | "$SDK" --channel=3 \
+            "$(pick '^platforms;android-37(\.0)?$')" \
+            "$(pick '^build-tools;37\.')" \
+            "$(pick '^cmake;(3\.28\.3|3\.31\.6|3\.22\.1)$')" \
+            "$(pick '^ndk;30\.0\.14904198$')"
+
+      - name: tModLoader compile references
+        run: |
+          curl -fSL https://github.com/tModLoader/tModLoader/releases/download/v2026.10.3.1/tModLoader.zip -o "$RUNNER_TEMP/tml.zip"
+          unzip -q "$RUNNER_TEMP/tml.zip" -d "$RUNNER_TEMP/tml-ref"
+
+      - name: Build debug APK
+        env:
+          TML_REFERENCE_ROOT: ${{ runner.temp }}/tml-ref
+        run: |
+          chmod +x android/gradlew
+          ./android/gradlew -p android :app:assembleDebug -PantutuCompat --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tml-pocket-antutu-apk
+          path: android/app/build/outputs/apk/debug/*.apk
